@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Local Community Event Portal</title>
+
+<link rel="stylesheet" href="CSS_Exercise.css">
+
+<style>
+#welcomeBanner{
+    background-color: lightblue;
+    padding: 15px;
+}
+
+.highlight{
+    background-color: yellow;
+}
+</style>
+
+</head>
+
+<body>
+
+<nav>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#registration">Registration</a></li>
+        <li><a href="#feedback">Feedback</a></li>
+        <li><a href="#videoSection">Video</a></li>
+        <li><a href="#location">Location</a></li>
+    </ul>
+</nav>
+
+<section id="home">
+
+    <div id="welcomeBanner">
+        Welcome to Local Community Event Portal
+        <span style="color:red;font-weight:bold;">
+            Special Offer
+        </span>
+    </div>
+
+    <h1 id="mainHeader" class="highlight">
+    Community Events
+    </h1>
+
+    <p>
+        Explore events happening around your city.
+    </p>
+
+    <a href="help.html" target="_blank">
+        Help Document
+    </a>
+
+</section>
+
+<hr>
+
+<section id="events">
+
+    <h2>Past Community Events</h2>
+
+    <table>
+
+        <tr>
+
+            <td>
+                <img
+                src="https://via.placeholder.com/200"
+                alt="Event 1"
+                title="Music Festival"
+                class="eventImage">
+
+                <p>Music Festival</p>
+            </td>
+
+            <td>
+                <img
+                src="https://via.placeholder.com/200"
+                alt="Event 2"
+                title="Food Fair"
+                class="eventImage">
+
+                <p>Food Fair</p>
+            </td>
+
+            <td>
+                <img
+                src="https://via.placeholder.com/200"
+                alt="Event 3"
+                title="Sports Meet"
+                class="eventImage">
+
+                <p>Sports Meet</p>
+            </td>
+
+        </tr>
+
+        <tr>
+
+            <td>
+                <img
+                src="https://via.placeholder.com/200"
+                alt="Event 4"
+                title="Book Exhibition"
+                class="eventImage">
+
+                <p>Book Exhibition</p>
+            </td>
+
+            <td>
+                <img
+                src="https://via.placeholder.com/200"
+                alt="Event 5"
+                title="Art Show"
+                class="eventImage">
+
+                <p>Art Show</p>
+            </td>
+
+            <td>
+                <img
+                src="https://via.placeholder.com/200"
+                alt="Event 6"
+                title="Cultural Program"
+                class="eventImage">
+
+                <p>Cultural Program</p>
+            </td>
+
+        </tr>
+
+    </table>
+
+</section>
+
+<hr>
+
+<section id="registration">
+
+    <h2>Event Registration</h2>
+
+    <form id="eventForm">
+
+        <label>Name</label>
+        <input
+        type="text"
+        id="name"
+        placeholder="Enter Name"
+        required
+        autofocus>
+
+        <br><br>
+
+        <label>Email</label>
+        <input
+        type="email"
+        id="email"
+        placeholder="Enter Email"
+        required>
+
+        <br><br>
+
+        <label>Date</label>
+        <input
+        type="date"
+        id="date"
+        required>
+
+        <br><br>
+
+        <label>Event Type</label>
+
+        <select
+        id="eventType"
+        onchange="showFee()">
+
+            <option value="">Select</option>
+            <option value="Music">Music</option>
+            <option value="Sports">Sports</option>
+            <option value="Art">Art</option>
+
+        </select>
+
+        <br><br>
+
+        <p id="eventFee"></p>
+
+        <label>Message</label>
+
+        <textarea
+        id="message"
+        rows="5"
+        cols="30"
+        placeholder="Enter Message"></textarea>
+
+        <br><br>
+
+        <button
+        type="button"
+        onclick="registerEvent()">
+        Submit
+        </button>
+
+        <br><br>
+
+        <output id="confirmation"></output>
+
+    </form>
+
+</section>
+
+<hr>
+
+<section id="feedback">
+
+    <h2>Event Feedback</h2>
+
+    <label>Phone Number</label>
+
+    <input
+    type="text"
+    id="phone"
+    onblur="validatePhone()">
+
+    <p id="phoneMsg"></p>
+
+    <br>
+
+    <textarea
+    id="feedbackText"
+    rows="5"
+    cols="40"
+    onkeyup="countCharacters()"
+    placeholder="Enter Feedback">
+    </textarea>
+
+    <p>
+        Characters:
+        <span id="charCount">0</span>
+    </p>
+
+    <br>
+
+    <img
+    src="https://via.placeholder.com/200"
+    id="sampleImage"
+    ondblclick="enlargeImage()"
+    alt="Community Event">
+
+</section>
+
+<hr>
+
+<section id="videoSection">
+
+    <h2>Event Promo Video</h2>
+
+    <video
+    width="400"
+    controls
+    oncanplay="videoReady()">
+
+        <source
+        src="sample.mp4"
+        type="video/mp4">
+
+    </video>
+
+    <p id="videoMessage"></p>
+
+</section>
+
+<hr>
+
+<section id="preferences">
+
+    <h2>User Preferences</h2>
+
+    <label>Select Preferred Event</label>
+
+    <select id="preferredEvent">
+
+        <option value="">Select</option>
+        <option value="Music">Music</option>
+        <option value="Sports">Sports</option>
+        <option value="Art">Art</option>
+
+    </select>
+
+    <br><br>
+
+    <button onclick="savePreference()">
+        Save Preference
+    </button>
+
+    <button onclick="clearPreference()">
+        Clear Preferences
+    </button>
+
+    <p id="preferenceMsg"></p>
+
+</section>
+
+<hr>
+
+<section id="location">
+
+    <h2>Find Nearby Events</h2>
+
+    <button onclick="findLocation()">
+        Find Nearby Events
+    </button>
+
+    <p id="locationResult"></p>
+
+</section>
+
+<hr>
+
+<section>
+
+    <h2>Community Bulletin</h2>
+
+    <div class="newsArticle">
+
+        Community programs help residents participate
+        in social, cultural and educational activities.
+        Local councils organize events throughout the
+        year including festivals, workshops, exhibitions,
+        sports competitions and awareness campaigns.
+        These activities encourage community engagement,
+        improve communication among residents and create
+        opportunities for learning and networking.
+        Community programs help residents participate
+        in social, cultural and educational activities.
+        Local councils organize events throughout the
+        year including festivals, workshops, exhibitions,
+        sports competitions and awareness campaigns.
+        These activities encourage community engagement,
+        improve communication among residents and create
+        opportunities for learning and networking.
+
+    </div>
+
+</section>
+
+<script>
+
+function registerEvent(){
+
+    document.getElementById("confirmation").value =
+    "Registration Successful";
+
+    console.log("Registration Submitted");
+}
+
+function validatePhone(){
+
+    let phone =
+    document.getElementById("phone").value;
+
+    if(phone.length != 10){
+
+        document.getElementById("phoneMsg")
+        .innerHTML =
+        "Enter valid 10 digit phone number";
+    }
+    else{
+
+        document.getElementById("phoneMsg")
+        .innerHTML =
+        "Valid Phone Number";
+    }
+}
+
+function showFee(){
+
+    let event =
+    document.getElementById("eventType").value;
+
+    let fee = "";
+
+    if(event=="Music")
+        fee="Fee : ₹500";
+
+    else if(event=="Sports")
+        fee="Fee : ₹300";
+
+    else if(event=="Art")
+        fee="Fee : ₹400";
+
+    document.getElementById("eventFee")
+    .innerHTML = fee;
+}
+
+function enlargeImage(){
+
+    document.getElementById("sampleImage")
+    .style.width = "400px";
+}
+
+function countCharacters(){
+
+    let count =
+    document.getElementById("feedbackText")
+    .value.length;
+
+    document.getElementById("charCount")
+    .innerHTML = count;
+}
+
+function videoReady(){
+
+    document.getElementById("videoMessage")
+    .innerHTML =
+    "Video ready to play";
+}
+
+function savePreference(){
+
+    let value =
+    document.getElementById("preferredEvent").value;
+
+    localStorage.setItem(
+    "preferredEvent",
+    value);
+
+    sessionStorage.setItem(
+    "sessionEvent",
+    value);
+
+    document.getElementById("preferenceMsg")
+    .innerHTML =
+    "Preference Saved";
+}
+
+window.onload = function(){
+
+    let saved =
+    localStorage.getItem(
+    "preferredEvent");
+
+    if(saved){
+
+        document.getElementById(
+        "preferredEvent").value =
+        saved;
+    }
+};
+
+function clearPreference(){
+
+    localStorage.clear();
+
+    sessionStorage.clear();
+
+    document.getElementById("preferenceMsg")
+    .innerHTML =
+    "Preferences Cleared";
+}
+
+function findLocation(){
+
+    if(navigator.geolocation){
+
+        navigator.geolocation
+        .getCurrentPosition(
+
+        success,
+        error,
+
+        {
+            enableHighAccuracy:true,
+            timeout:5000
+        }
+
+        );
+    }
+}
+
+function success(position){
+
+    document.getElementById(
+    "locationResult").innerHTML =
+
+    "Latitude : " +
+    position.coords.latitude +
+
+    "<br>Longitude : " +
+    position.coords.longitude;
+}
+
+function error(err){
+
+    if(err.code==1){
+
+        document.getElementById(
+        "locationResult").innerHTML =
+        "Permission Denied";
+    }
+
+    else if(err.code==3){
+
+        document.getElementById(
+        "locationResult").innerHTML =
+        "Location Timeout";
+    }
+
+    else{
+
+        document.getElementById(
+        "locationResult").innerHTML =
+        "Location Error";
+    }
+}
+
+window.onbeforeunload = function(){
+
+    return "Form data may not be saved.";
+};
+
+</script>
+
+</body>
+</html>
