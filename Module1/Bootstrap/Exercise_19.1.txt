@@ -1,0 +1,23 @@
+1. Create a project folder.
+
+2. Initialize npm:
+
+npm init -y
+
+3. Install Bootstrap and Sass:
+
+npm install bootstrap sass
+
+4. Create a sass folder.
+
+5. Create custom.scss:
+
+@import "../node_modules/bootstrap/scss/bootstrap";
+
+6. Compile Sass:
+
+npx sass sass/custom.scss css/custom.css
+
+7. Link custom.css in HTML:
+
+<link rel="stylesheet" href="css/custom.css">
